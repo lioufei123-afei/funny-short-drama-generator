@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>搞笑短剧脚本生成器</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+         background: #fff7e6; color: #333; display: flex; justify-content: center; padding: 24px 16px; }
+  main { width: 100%; max-width: 640px; }
+  h1 { font-size: 28px; text-align: center; margin: 8px 0 4px; }
+  .sub { text-align: center; color: #888; margin-bottom: 20px; }
+  .card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+  .title { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+  .scene { line-height: 1.9; margin: 10px 0; }
+  .time { display: inline-block; background: #ffb703; color: #fff; border-radius: 6px;
+          padding: 0 8px; font-size: 13px; font-weight: 700; margin-right: 8px; }
+  .punch { margin-top: 14px; padding: 12px; background: #fff3d6; border-radius: 10px; font-weight: 700; }
+  button { display: block; width: 100%; margin-top: 18px; padding: 14px; border: 0; border-radius: 12px;
+           background: #fb8500; color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; }
+  button:active { transform: scale(.98); }
+  .copy { background: #fff; color: #fb8500; border: 2px solid #fb8500; margin-top: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🎬 搞笑短剧脚本生成器</h1>
+  <p class="sub">随机组合人物、冲突与反转，一键生成 15 秒中文短视频脚本</p>
+  <div class="card">
+    <div class="title" id="title"></div>
+    <div id="scenes"></div>
+    <div class="punch" id="punch"></div>
+  </div>
+  <button id="again">🎲 再来一个</button>
+  <button class="copy" id="copy">📋 复制脚本</button>
+</main>
+<script>
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+const heroes = ["穿西装的橘猫", "外卖小哥", "广场舞大妈", "程序员", "相亲的公猫", "小区保安大爷", "健身教练", "奶茶店老板"];
+const places = ["咖啡馆", "小区门口", "办公室", "菜市场", "健身房", "相亲角", "奶茶店", "电梯里"];
+const demands = [
+  { ask: "房租翻倍，不然搬走！", reveal: "掏出一大罐小鱼干", surrender: "当场撕掉涨租通知，宣布免租" },
+  { ask: "你有房有车吗？没有就别谈了！", reveal: "指向市中心的大纸箱和玩具车", surrender: "戴上头纱扑了过去" },
+  { ask: "这单超时了，我要投诉！", reveal: "打开餐盒，里面是一整只烤鸡", surrender: "改口说要给五星好评" },
+  { ask: "深蹲做不满一百个，不许走！", reveal: "从包里掏出一袋炸鸡", surrender: "坐下来一起吃，还说今天算休息日" },
+  { ask: "代码今晚必须上线！", reveal: "按下回车，屏幕跳出“已自动完成”", surrender: "宣布全组提前下班" },
+  { ask: "这杯奶茶太甜了，退钱！", reveal: "又递上一杯无糖的，说第二杯免费", surrender: "把两杯都喝了，还办了会员卡" }
+];
+const punchlines = [
+  "早知道，我就不装了。",
+  "这年头，实力不重要，库存才重要。",
+  "你看，问题从来不是钱，是诚意。",
+  "下次记得，先谈条件，再谈感情。",
+  "我不是输了，我是被收买了。"
+];
+
+let current = "";
+function generate() {
+  const hero = pick(heroes), place = pick(places), d = pick(demands), punch = pick(punchlines);
+  const title = `《${hero}的反转》`;
+  const lines = [
+    ["0-4秒", `${place}里，${hero}一脸严肃地开口：“${d.ask}”`],
+    ["4-9秒", `对方不慌不忙，${d.reveal}，全场安静了三秒。`],
+    ["9-15秒", `${hero}${d.surrender}，转头对镜头眨了眨眼。`]
+  ];
+  document.getElementById("title").textContent = title;
+  document.getElementById("scenes").innerHTML =
+    lines.map(([t, s]) => `<p class="scene"><span class="time">${t}</span>${s}</p>`).join("");
+  document.getElementById("punch").textContent = "包袱台词：" + punch;
+  current = title + "\n" + lines.map(([t, s]) => `${t} ${s}`).join("\n") + "\n包袱台词：" + punch;
+}
+document.getElementById("again").onclick = generate;
+document.getElementById("copy").onclick = async e => {
+  await navigator.clipboard.writeText(current);
+  e.target.textContent = "✅ 已复制";
+  setTimeout(() => e.target.textContent = "📋 复制脚本", 1500);
+};
+generate();
+</script>
+</body>
+</html>
